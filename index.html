@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research Paper Finder - Academic Search</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Creator Credit - Highest Position -->
+    <div class="creator-banner">
+        <div class="container">
+            <p class="creator-text">
+                <strong>CREATED BY SWAMI DAYAL</strong>
+            </p>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="logo">
+                    <i class="fas fa-book-open"></i>
+                    Research Paper Finder
+                </h1>
+                <div class="header-actions">
+                    <button class="btn-icon" id="darkModeToggle" aria-label="Toggle Dark Mode">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero-section" id="heroSection">
+            <div class="container">
+                <div class="hero-content">
+                    <h2 class="hero-title">Discover Academic Research Papers</h2>
+                    <p class="hero-subtitle">Search millions of papers from top academic sources</p>
+                    
+                    <!-- Search Bar -->
+                    <div class="search-container">
+                        <div class="search-box">
+                            <i class="fas fa-search search-icon"></i>
+                            <input 
+                                type="text" 
+                                id="searchInput" 
+                                class="search-input" 
+                                placeholder="Search by title, author, or keywords..."
+                                autocomplete="off"
+                            >
+                            <button class="btn-clear-search" id="clearSearchBtn" aria-label="Clear Search">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="search-actions">
+                            <button class="btn-primary" id="searchBtn">
+                                <i class="fas fa-search"></i>
+                                Search
+                            </button>
+                            <button class="btn-secondary" id="filterBtn">
+                                <i class="fas fa-filter"></i>
+                                Filter
+                            </button>
+                            <button class="btn-secondary" id="sortBtn">
+                                <i class="fas fa-sort"></i>
+                                Sort
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Filter Panel (Hidden by default) -->
+                    <div class="filter-panel" id="filterPanel">
+                        <div class="filter-content">
+                            <div class="filter-group">
+                                <label for="yearFilter">Filter by Year:</label>
+                                <select id="yearFilter" class="filter-select">
+                                    <option value="">All Years</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label for="authorFilter">Filter by Author:</label>
+                                <input type="text" id="authorFilter" class="filter-input" placeholder="Enter author name...">
+                            </div>
+                            <button class="btn-apply-filter" id="applyFilterBtn">Apply Filters</button>
+                        </div>
+                    </div>
+
+                    <!-- Sort Panel (Hidden by default) -->
+                    <div class="sort-panel" id="sortPanel">
+                        <div class="sort-content">
+                            <button class="sort-option active" data-sort="relevance">
+                                <i class="fas fa-star"></i> Relevance
+                            </button>
+                            <button class="sort-option" data-sort="latest">
+                                <i class="fas fa-clock"></i> Latest
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Browse Papers Section -->
+        <section class="browse-section" id="browseSection">
+            <div class="container">
+                <div class="browse-header">
+                    <h2 class="browse-title">
+                        <i class="fas fa-th-large"></i>
+                        Browse Research Papers (2015-2026)
+                    </h2>
+                    <p class="browse-subtitle">Explore papers across multiple topics including Cybersecurity, AI, Machine Learning, and more</p>
+                    <div class="browse-filters">
+                        <button class="filter-tag active" data-topic="all">All Topics</button>
+                        <button class="filter-tag" data-topic="cybersecurity">Cybersecurity</button>
+                        <button class="filter-tag" data-topic="ai">Artificial Intelligence</button>
+                        <button class="filter-tag" data-topic="ml">Machine Learning</button>
+                        <button class="filter-tag" data-topic="blockchain">Blockchain</button>
+                        <button class="filter-tag" data-topic="cloud">Cloud Computing</button>
+                        <button class="filter-tag" data-topic="iot">IoT</button>
+                        <button class="filter-tag" data-topic="quantum">Quantum Computing</button>
+                    </div>
+                </div>
+                <div class="browse-results" id="browseResults">
+                    <!-- Papers will be displayed here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-section" id="resultsSection" style="display: none;">
+            <div class="container">
+                <div class="results-header">
+                    <h3 id="resultsCount">0 results found</h3>
+                    <div class="results-controls">
+                        <button class="btn-secondary" id="backToSearchBtn">
+                            <i class="fas fa-arrow-left"></i> New Search
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Results Container -->
+                <div class="results-container" id="resultsContainer">
+                    <!-- Results will be dynamically inserted here -->
+                </div>
+
+                <!-- Load More Button -->
+                <div class="load-more-container">
+                    <button class="btn-load-more" id="loadMoreBtn" style="display: none;">
+                        <i class="fas fa-chevron-down"></i>
+                        Load More
+                    </button>
+                </div>
+
+                <!-- Loading Skeleton -->
+                <div class="skeleton-container" id="skeletonContainer" style="display: none;">
+                    <div class="skeleton-card">
+                        <div class="skeleton-title"></div>
+                        <div class="skeleton-text"></div>
+                        <div class="skeleton-text short"></div>
+                    </div>
+                    <div class="skeleton-card">
+                        <div class="skeleton-title"></div>
+                        <div class="skeleton-text"></div>
+                        <div class="skeleton-text short"></div>
+                    </div>
+                    <div class="skeleton-card">
+                        <div class="skeleton-title"></div>
+                        <div class="skeleton-text"></div>
+                        <div class="skeleton-text short"></div>
+                    </div>
+                </div>
+
+                <!-- No Results Message -->
+                <div class="no-results" id="noResults" style="display: none;">
+                    <i class="fas fa-search"></i>
+                    <h3>No results found</h3>
+                    <p>Try adjusting your search terms or filters</p>
+                </div>
+
+                <!-- Error Message -->
+                <div class="error-message" id="errorMessage" style="display: none;">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h3>Something went wrong</h3>
+                    <p id="errorText">Please try again later</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-subtext">Academic Research Paper Finder</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+</body>
+</html>
